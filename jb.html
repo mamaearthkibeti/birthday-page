@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lil Lady’s Ultimate Galactic Birthday Webpage</title>
+    <style>
+        /* Import a clean, sans-serif font */
+        @import url('https://fonts.googleapis.com/css2?family=Jura:wght@400;700&display=swap');
+
+        :root {
+            --glow-cyan: #0afafa;
+            --glow-pink: #f0f;
+            --glow-gold: #ffc90e;
+            --text-color: #e0e0e0;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            background: #000;
+            color: var(--text-color);
+            font-family: 'Jura', sans-serif;
+            cursor: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" style="font-size: 24px;"><text y="24" fill="white">✨</text></svg>') 16 16, auto;
+        }
+
+        /* Starfield Background */
+        .starfield {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: transparent;
+            z-index: -1;
+            transition: transform 1s ease-out;
+        }
+        #stars1 {
+            background-image: radial-gradient(1px 1px at 25px 25px, #fff, transparent),
+                              radial-gradient(1px 1px at 75px 75px, #fff, transparent);
+            background-size: 100px 100px;
+            animation: twinkle 10s linear infinite;
+        }
+        #stars2 {
+            background-image: radial-gradient(2px 2px at 50px 50px, #fff, transparent),
+                              radial-gradient(1px 1px at 150px 150px, #fff, transparent);
+            background-size: 200px 200px;
+            animation: twinkle 20s linear infinite;
+        }
+        #stars3 {
+            background-image: radial-gradient(2px 2px at 100px 100px, #fff, transparent);
+            background-size: 200px 200px;
+            animation: twinkle 30s linear infinite;
+        }
+
+        @keyframes twinkle {
+            from { transform: translateY(0); }
+            to { transform: translateY(-200px); }
+        }
+        
+        /* Hyperdrive Effect */
+        .hyperdrive #stars1, .hyperdrive #stars2, .hyperdrive #stars3 {
+            transform: scaleX(200);
+            opacity: 0;
+            transition: transform 1s ease-in, opacity 1s ease-in;
+        }
+
+        /* Scene Management */
+        .scene {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            flex-direction: column;
+            padding: 2rem;
+            box-sizing: border-box;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.7s ease-in-out, visibility 0.7s;
+            background: radial-gradient(ellipse at center, rgba(27, 39, 53, 0.5) 0%, rgba(9, 10, 15, 0.5) 100%);
+        }
+
+        .scene.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        /* Navigation Arrows */
+        .nav-arrow {
+            position: fixed;
+            bottom: 30px;
+            font-size: 50px;
+            cursor: pointer;
+            z-index: 1000;
+            color: var(--glow-cyan);
+            text-shadow: 0 0 10px var(--glow-cyan);
+            transition: all 0.3s;
+            opacity: 0.7;
+            user-select: none;
+        }
+        .nav-arrow:hover {
+            text-shadow: 0 0 20px var(--glow-cyan), 0 0 30px var(--glow-cyan);
+            transform: scale(1.2);
+            opacity: 1;
+        }
+        #prev-arrow { left: 30px; }
+        #next-arrow { right: 30px; }
+
+        /* General UI Elements */
+        h1 { font-size: clamp(2rem, 5vw, 3.5rem); text-shadow: 0 0 15px var(--glow-pink); }
+        h2 { font-size: clamp(1.8rem, 4vw, 3rem); text-shadow: 0 0 10px var(--glow-gold); }
+        p { font-size: clamp(1rem, 2vw, 1.2rem); max-width: 800px; }
+
+        .glow-button {
+            padding: 15px 30px;
+            font-size: 1.5rem;
+            font-family: 'Jura', sans-serif;
+            color: #fff;
+            background: transparent;
+            border: 2px solid var(--glow-cyan);
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 0 10px var(--glow-cyan), inset 0 0 10px var(--glow-cyan);
+            text-shadow: 0 0 5px var(--glow-cyan);
+        }
+        .glow-button:hover {
+            box-shadow: 0 0 20px var(--glow-cyan), inset 0 0 20px var(--glow-cyan);
+            transform: translateY(-2px);
+        }
+
+        /* Scene 1: Cockpit */
+        #scene1 .glow-button { animation: pulse 2s infinite; }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+        #cockpit-dashboard {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 15%;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 10"><path d="M0 10 L40 2 Q50 0 60 2 L100 10 Z" fill="rgba(10,10,20,0.8)"/></svg>') no-repeat bottom center;
+            background-size: 100% 100%;
+            z-index: 1;
+        }
+
+        /* Scene 2: Crawl */
+        #scene2 { 
+            perspective: 400px; 
+            background: #000; 
+        }
+        .crawl-container {
+            position: relative;
+            height: 100%;
+            width: 80%;
+            transform-style: preserve-3d;
+        }
+        .crawl-content {
+            position: absolute;
+            top: 100%;
+            left: 50%;
+            transform: translateX(-50%) rotateX(20deg) translateZ(-100px);
+            animation: crawl 40s linear forwards;
+            color: #ffc90e;
+            font-size: 2.5vw;
+            text-align: justify;
+        }
+        .crawl-content h3 { 
+            text-align: center; 
+            font-size: 1.2em;
+        }
+        .crawl-content p {
+             text-align-last: center;
+        }
+        @keyframes crawl {
+            from { top: 100%; }
+            to { top: -200%; }
+        }
+
+        /* Scene 3: Constellations */
+        #constellation-grid { position: relative; width: 80vw; height: 80vh; }
+        .star {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background: white;
+            border-radius: 50%;
+            box-shadow: 0 0 5px white, 0 0 10px white;
+            cursor: pointer;
+            transition: all 0.3s;
+            animation: blink 3s infinite ease-in-out;
+        }
+        .star:hover { transform: scale(2.5); box-shadow: 0 0 15px var(--glow-gold); animation-play-state: paused; }
+        @keyframes blink {
+            50% { opacity: 0.5; }
+        }
+        
+        /* Scene 4: Hologram */
+        .hologram-text {
+            color: var(--glow-cyan);
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            text-shadow: 0 0 10px var(--glow-cyan), 0 0 20px var(--glow-cyan);
+            animation: flicker 0.15s infinite, scanlines 4s linear infinite;
+            position: relative;
+            padding: 2rem;
+        }
+        .hologram-text::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: repeating-linear-gradient(transparent, transparent 2px, rgba(0, 255, 255, 0.1) 3px);
+            pointer-events: none;
+        }
+        @keyframes flicker {
+            50% { opacity: 0.8; }
+        }
+        @keyframes scanlines {
+            from { background-position: 0 0; }
+            to { background-position: 0 100px; }
+        }
+
+        /* Scene 5: Orbs */
+        #orb-container { display: flex; flex-wrap: wrap; justify-content: center; gap: 50px; }
+        .orb {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s;
+            animation: float 6s ease-in-out infinite;
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        .orb::before {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            opacity: 0.5;
+        }
+        .orb1 { background: radial-gradient(circle at 30% 30%, #fff, var(--glow-cyan)); box-shadow: 0 0 25px var(--glow-cyan); }
+        .orb2 { background: radial-gradient(circle at 30% 30%, #fff, var(--glow-pink)); box-shadow: 0 0 25px var(--glow-pink); animation-delay: -2s; }
+        .orb3 { background: radial-gradient(circle at 30% 30%, #fff, var(--glow-gold)); box-shadow: 0 0 25px var(--glow-gold); animation-delay: -4s; }
+        .orb:hover { transform: scale(1.2) rotate(10deg); animation-play-state: paused; }
+        @keyframes float {
+            50% { transform: translateY(-20px) rotate(5deg); }
+        }
+
+        /* Scene 6: Jedi Name Generator */
+        #jedi-name-panel { display: flex; flex-direction: column; gap: 20px; align-items: center; background: rgba(0,0,0,0.3); padding: 2rem; border: 1px solid var(--glow-cyan); border-radius: 15px; box-shadow: 0 0 15px var(--glow-cyan); }
+        #jedi-name-panel input {
+            padding: 10px;
+            font-size: 1.2rem;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid var(--glow-cyan);
+            color: #fff;
+            border-radius: 5px;
+            text-align: center;
+        }
+        #jedi-name-result { font-size: 2.5rem; color: var(--glow-gold); text-shadow: 0 0 10px var(--glow-gold); height: 40px; }
+
+        /* Scene 7: Planetary Map */
+        #planetary-map { display: flex; flex-wrap: wrap; justify-content: center; gap: 40px; }
+        .planet {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s;
+            position: relative;
+            animation: float 8s ease-in-out infinite;
+        }
+        .planet:hover { transform: scale(1.15); box-shadow: 0 0 35px currentColor; animation-play-state: paused; }
+        .planet p { position: absolute; bottom: -35px; left: 50%; transform: translateX(-50%); font-weight: bold; }
+        #tatooine { background: #d2b48c; color: #d2b48c; box-shadow: 0 0 20px #d2b48c; animation-delay: -1s; }
+        #hoth { background: #f0f8ff; color: #f0f8ff; box-shadow: 0 0 20px #f0f8ff; animation-delay: -3s; }
+        #naboo { background: #90ee90; color: #90ee90; box-shadow: 0 0 20px #90ee90; animation-delay: -5s; }
+
+        /* Scene 8: Cake --- CSS-ONLY CAKE */
+        #cake-container { animation: float 5s ease-in-out infinite; }
+        #cake-container h2 { text-shadow: 0 0 15px var(--glow-pink); }
+        .css-cake {
+            position: relative;
+            width: 200px;
+            height: 150px;
+            margin: 20px auto 0 auto; /* Center horizontally */
+        }
+        .cake-layer {
+            position: absolute;
+            background: #f2d7ee;
+            border-radius: 50% / 20%;
+            box-shadow: 0 5px 0 #e8bde4, 0 10px 20px rgba(0,0,0,0.3);
+        }
+        .layer-bottom {
+            width: 200px;
+            height: 100px;
+            bottom: 0;
+        }
+        .layer-top {
+            width: 160px;
+            height: 80px;
+            bottom: 50px;
+            left: 20px;
+            background: #e8bde4;
+            box-shadow: 0 5px 0 #d9a0d5;
+        }
+        .candle {
+            position: absolute;
+            width: 8px;
+            height: 30px;
+            background: var(--glow-cyan);
+            border-radius: 4px 4px 0 0;
+            bottom: 125px;
+            left: 96px;
+        }
+        .candle::after {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: -1px;
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--glow-gold);
+            box-shadow: 0 0 10px var(--glow-gold), 0 0 20px var(--glow-gold);
+            animation: flame-flicker 1s infinite;
+        }
+        @keyframes flame-flicker {
+            50% { transform: scale(1.1) translateY(-2px); opacity: 0.8; }
+        }
+
+        /* Scene 9: Quest Scroll */
+        #quest-scroll { background: rgba(0, 0, 0, 0.5); border: 2px solid var(--glow-cyan); padding: 20px 40px; border-radius: 10px; width: clamp(300px, 80vw, 800px); }
+        #quest-scroll ul { list-style: none; padding: 0; text-align: left; }
+        #quest-scroll li { font-size: clamp(1.2rem, 3vw, 1.5rem); padding: 10px; cursor: pointer; transition: all 0.3s; }
+        #quest-scroll li:hover { color: var(--glow-gold); transform: translateX(10px); }
+        #quest-scroll li.completed { text-decoration: line-through; color: #888; }
+        #quest-scroll li.completed::before { content: '✓ '; color: var(--glow-gold); font-weight: bold; }
+
+        /* Scene 10: Medal Ceremony --- CSS-ONLY MEDAL */
+        .css-medal {
+            position: relative;
+            width: 150px;
+            height: 150px;
+            cursor: pointer;
+            transition: transform 0.3s;
+            filter: drop-shadow(0 0 15px var(--glow-gold));
+            margin: 0 auto; /* Center horizontally */
+        }
+        .css-medal:hover { transform: scale(1.1); }
+        .css-medal.pulsing { animation: pulse 1s ease-in-out; }
+        .medal-face {
+            width: 100%;
+            height: 100%;
+            border-radius: 50%;
+            background: radial-gradient(circle at 30% 30%, #fff, var(--glow-gold));
+            box-shadow: inset 0 0 20px rgba(0,0,0,0.3);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-size: 80px;
+            color: #b18e00;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.4);
+        }
+        .css-medal::before, .css-medal::after {
+            content: '';
+            position: absolute;
+            width: 30px;
+            height: 100px;
+            background: #4a4ae6;
+            top: -50px;
+            z-index: -1;
+        }
+        .css-medal::before {
+            left: 40px;
+            transform: rotate(-30deg);
+        }
+        .css-medal::after {
+            right: 40px;
+            transform: rotate(30deg);
+        }
+        #medal-container p { font-style: italic; }
+
+        /* Scene 11: Finale */
+        #finale h1 { font-size: clamp(2.5rem, 6vw, 4.5rem); color: var(--glow-gold); animation: finale-text-fade 5s forwards; }
+        @keyframes finale-text-fade {
+            from { opacity: 0; transform: scale(0.5); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        
+        /* Custom Modal for Alerts */
+        #custom-modal {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) scale(0.7);
+            background: rgba(0, 0, 0, 0.8);
+            border: 2px solid var(--glow-cyan);
+            border-radius: 15px;
+            padding: 30px;
+            z-index: 2000;
+            box-shadow: 0 0 20px var(--glow-cyan);
+            text-align: center;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease-in-out;
+        }
+        #custom-modal.show {
+            opacity: 1;
+            visibility: visible;
+            transform: translate(-50%, -50%) scale(1);
+        }
+        #modal-text {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+        }
+
+    </style>
+</head>
+<body>
+
+    <!-- Starfield Background -->
+    <div class="starfield" id="stars1"></div>
+    <div class="starfield" id="stars2"></div>
+    <div class="starfield" id="stars3"></div>
+
+    <!-- Scenes -->
+    <div id="scene1" class="scene active">
+        <div id="cockpit-dashboard"></div>
+        <h1>Lil Lady’s ship is approaching your galaxy… Ready for a birthday adventure?</h1>
+        <button class="glow-button" onclick="engageHyperdrive()">Engage Hyperdrive</button>
+        <p>"Prepare for lightspeed… Birthday edition!"</p>
+    </div>
+
+    <div id="scene2" class="scene">
+        <div class="crawl-container">
+            <div class="crawl-content">
+                <h2>Episode 22: The Birthday Awakens</h2>
+                <h3>A long time ago, in a friendship far, far away…
+                The Force of celebration grows stronger every year. Across planets and star systems, Lil Lady sends cosmic cheer. May your lightsaber always glow bright, Jedi Jarrett. In the galaxy of friendship, you shine the brightest star. Today, the stars align to honor your journey. Even across light-years, the Force reminds us: You are destined for greatness, adventure, and cake! Lil Lady watches from the far side of the galaxy, sending hugs, joy, and cosmic wishes. Happy Birthday, brave Jedi! The galaxy celebrates you…</h3>
+            </div>
+        </div>
+    </div>
+
+    <div id="scene3" class="scene">
+        <h2>Compliment Constellations</h2>
+        <p>Click on the stars to reveal a message!</p>
+        <div id="constellation-grid"></div>
+    </div>
+
+    <div id="scene4" class="scene">
+        <p class="hologram-text">"Help me Obi-Wan… Or is it Jar-Wan? Lil Lady’s Jedi! It’s your birthday, and you’re the galaxy’s hope!"</p>
+        <p class="hologram-text">"Lil Lady sends holographic hugs and cosmic wishes 💫!"</p>
+    </div>
+
+ 
+
+
+    <div id="scene6" class="scene">
+        <div id="jedi-name-panel">
+            <h2>Jedi Name Generator</h2>
+            <input type="text" id="user-name-input" placeholder="Enter your name">
+            <button class="glow-button" onclick="generateJediName()">Generate Jedi Name</button>
+            <div id="jedi-name-result"></div>
+            <p>"Strong with the Force… and with cake 🍰"</p>
+        </div>
+    </div>
+
+    <div id="scene7" class="scene">
+        <h2>Planetary Map</h2>
+        <p>Visit the planets to receive a greeting!</p>
+        <div id="planetary-map">
+            <div id="tatooine" class="planet" onclick="showModal('Twin suns shine brighter for you! 🌞🌞')"><p>Tatooine</p></div>
+            <div id="hoth" class="planet" onclick="showModal('Even icy worlds can’t freeze your awesomeness! ❄️')"><p>Hoth</p></div>
+            <div id="naboo" class="planet" onclick="showModal('Royal treatment unlocked! 👑')"><p>Naboo</p></div>
+        </div>
+    </div>
+
+    <div id="scene8" class="scene">
+        <div id="cake-container">
+            <h2>Even light speed couldn’t keep me from sending you this wish 🎂✨</h2>
+            <div class="css-cake">
+                <div class="cake-layer layer-bottom"></div>
+                <div class="cake-layer layer-top"></div>
+                <div class="candle"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="scene9" class="scene">
+        <div id="quest-scroll">
+            <h2>Future Quest Scroll</h2>
+            <ul>
+                <li onclick="toggleQuest(this)">Survive this year with joy 🌟</li>
+                <li onclick="toggleQuest(this)">Collect laughter across galaxies 😂</li>
+                <li onclick="toggleQuest(this)">Unlock all your dreams 🚀</li>
+                <li onclick="toggleQuest(this)">Level up in awesomeness 🎖️</li>
+                <li onclick="toggleQuest(this)">Avoid Sith-level stress ⚡</li>
+                <li onclick="toggleQuest(this)">Master the Force (and maybe meet your Lil Lady 😉)</li>
+            </ul>
+        </div>
+    </div>
+
+    <div id="scene10" class="scene">
+        <div id="medal-container">
+            <h2>Awarded to the Galaxy’s Finest</h2>
+            <div class="css-medal" onclick="this.classList.add('pulsing')" onanimationend="this.classList.remove('pulsing')">
+                <div class="medal-face">★</div>
+            </div>
+            <h3>"Best Human and Best Friend🌟"</h3>
+            <p>Signed: "From your Lil Lady 💌"</p>
+        </div>
+    </div>
+
+    <div id="scene11" class="scene">
+        <h1>With love, from your Lil Lady 💫</h1>
+    </div>
+
+    <!-- Navigation -->
+    <div id="prev-arrow" class="nav-arrow" onclick="prevScene()">&#10094;</div>
+    <div id="next-arrow" class="nav-arrow" onclick="nextScene()">&#10095;</div>
+
+    <!-- Custom Modal -->
+    <div id="custom-modal">
+        <p id="modal-text"></p>
+        <button class="glow-button" onclick="hideModal()">Close</button>
+    </div>
+
+    <script>
+        let currentScene = 0;
+        const scenes = document.querySelectorAll('.scene');
+        const prevArrow = document.getElementById('prev-arrow');
+        const nextArrow = document.getElementById('next-arrow');
+        const body = document.body;
+        let hologramTimer;
+
+        // --- Scene Navigation ---
+        function updateScene() {
+            // Clear any running timers
+            clearTimeout(hologramTimer);
+
+            scenes.forEach((scene, index) => {
+                scene.classList.toggle('active', index === currentScene);
+            });
+            prevArrow.style.display = currentScene === 0 ? 'none' : 'block';
+            nextArrow.style.display = (currentScene === scenes.length - 1 || currentScene === 0) ? 'none' : 'block';
+
+            // Special scene logic
+            if (currentScene === 1) { // Crawl scene
+                // Hide arrows during crawl
+                prevArrow.style.display = 'none';
+                nextArrow.style.display = 'none';
+                // Show arrows after crawl animation (matches CSS animation duration)
+                setTimeout(() => {
+                    if (currentScene === 1) { // Check if we are still on the crawl scene
+                        prevArrow.style.display = 'block';
+                        nextArrow.style.display = 'block';
+                    }
+                }, 36000); // Match 40s animation
+            }
+            if (currentScene === 3) { // Hologram scene
+                hologramTimer = setTimeout(nextScene, 7000); // Auto-advance after 7 seconds
+            }
+        }
+
+        function nextScene() {
+            if (currentScene < scenes.length - 1) {
+                currentScene++;
+                updateScene();
+            }
+        }
+
+        function prevScene() {
+            if (currentScene > 0) {
+                currentScene--;
+                updateScene();
+            }
+        }
+        
+        // --- Scene 1: Hyperdrive ---
+        function engageHyperdrive() {
+            body.classList.add('hyperdrive');
+            setTimeout(() => {
+                nextScene();
+                body.classList.remove('hyperdrive');
+            }, 1000);
+        }
+
+        // --- Scene 3: Constellations ---
+        const constellationGrid = document.getElementById('constellation-grid');
+        const compliments = [
+            "Lid Lady's Comfort place ⚔️",
+            "Lil Lady is proud of you 💖",
+            "You’ll master the Force this year ✨",
+            "Even the Death Star couldn’t stop your awesomeness",
+            "The galaxy smiles brighter when you’re near 🌌",
+            "Lil Lady’s favorite human across all systems 💖"
+        ];
+        
+        for (let i = 0; i < 20; i++) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.style.left = `${Math.random() * 95}%`;
+            star.style.top = `${Math.random() * 95}%`;
+            star.style.animationDelay = `${Math.random() * 3}s`;
+            star.onclick = () => {
+                const compliment = compliments[Math.floor(Math.random() * compliments.length)];
+                showModal(compliment);
+            };
+            constellationGrid.appendChild(star);
+        }
+
+        // --- Scene 6: Jedi Name Generator ---
+        function generateJediName() {
+            const nameInput = document.getElementById('user-name-input').value;
+            if (nameInput.trim() === "") {
+                showModal("Please enter a name first, young Padawan.");
+                return;
+            }
+            const firstNames = ["Jedi", "Master", "Lord", "Commander", "Knight"];
+            const lastNames = ["Starflame", "Voidrunner", "Lightbringer", "Shadowsun", "Cosmowalker"];
+            const jediName = `${firstNames[Math.floor(Math.random() * firstNames.length)]} ${nameInput} ${lastNames[Math.floor(Math.random() * lastNames.length)]}`;
+            document.getElementById('jedi-name-result').innerText = jediName;
+        }
+
+        // --- Scene 9: Quest Scroll ---
+        function toggleQuest(element) {
+            element.classList.toggle('completed');
+        }
+
+        // --- Custom Modal Logic ---
+        const modal = document.getElementById('custom-modal');
+        const modalText = document.getElementById('modal-text');
+        
+        function showModal(text) {
+            modalText.innerHTML = text; // Use innerHTML to render emojis correctly
+            modal.classList.add('show');
+        }
+
+        function hideModal() {
+            modal.classList.remove('show');
+        }
+        
+        // Close modal on escape key
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && modal.classList.contains('show')) {
+                hideModal();
+            }
+        });
+
+        // --- Initialisation ---
+        document.addEventListener('DOMContentLoaded', updateScene);
+    </script>
+</body>
+</html>
